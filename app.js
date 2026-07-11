@@ -106,6 +106,11 @@ app.use("/listings", listingRoute);
 app.use("/listings/:id/reviews", reviewRoute);
 app.use("/", userRoute);
 
+// Home Route
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
+
 // If in case user go to differet route
 app.all("*", (req, res, next) => {
   next(new ExpressError(404, "Page Not Found"));
